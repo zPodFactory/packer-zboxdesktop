@@ -6,7 +6,7 @@ says what shipped.
 
 ## Releases
 
-- Versions follow the Debian point release: `zboxdesktop-13.7.json` is tag `v13.7` is release `v13.7`.
+- Versions follow the Debian point release: `zboxdesktop-13.8.json` is tag `v13.8` is release `v13.8`.
 - Every change gets a line under `[Unreleased]` in `CHANGELOG.md`: what changed for the person
   deploying the appliance, and why in a clause.
 - A release is one command: `python3 tools/release.py X.Y --push` (`--dry-run` first). Create

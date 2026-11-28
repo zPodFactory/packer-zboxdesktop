@@ -9,19 +9,20 @@ Just RDP to the VM with the `zadmin` credentials and you're good to go.
 > This is a work in progress and will be updated over time.
 
 What changed in each version: [GitHub releases](https://github.com/zPodFactory/packer-zboxdesktop/releases)
-(one per Debian point release) or [CHANGELOG.md](CHANGELOG.md).
+(one per Debian point release; a third digit (`v13.7.1`) is a rebuild of the same Debian release,
+take the highest) or [CHANGELOG.md](CHANGELOG.md).
 
 ## Purpose
 
 My personal *all-in-one* Desktop VM for dev and testing.
 
 - Fancy zsh prompt shell (oh-my-zsh/posh/custom theme, zsh-autosuggestions, zsh-syntax-highlighting, atuin, zoxide)
-- Pre-configured apt sources lists for docker, kubernetes, hashicorp, tailscale, netbird, cloudflare tunnel, mise
+- Pre-configured apt sources lists for docker, kubernetes, hashicorp, tailscale, netbird, cloudflare tunnel, mise, [charm](https://charm.land/) (`glow`, `gum`, `vhs`, `freeze`, ...)
 - XFCE desktop over xrdp with JetBrainsMono Nerd Font and Noto Color Emoji
-- tmux with TPM and the Catppuccin theme, true color tuned
+- tmux with the Catppuccin theme, true color tuned
 - [chezmoi](https://chezmoi.io/) preinstalled for dotfiles management (runtime version manager [mise](https://mise.jdx.dev/) is not preinstalled, but its apt repo is ready: `apt install mise`)
 - LVM2 based storage configuration (first boot grows root via `zbox-init`; `zbox-init.sh --extend-disk` runs storage expansion only)
-- Various misc tools (eza, bat, ripgrep, fzf, httpie, doggo, gping, mtr, snitch, witr, ttl, xfr, surge, fx, ...)
+- Various misc tools (eza, bat, ripgrep, fzf, btop, lnav, delta, xh, doggo, gping, mtr, snitch, witr, ttl, xfr, surge, fx, ...)
 
 Easily deploy the appliance using the provided `OVF Properties` or `cloud-init` configuration.
 
@@ -171,6 +172,6 @@ release — still built from `zboxdesktop-13.7.json` — to
 `output-zboxdesktop-13.7.1/zboxdesktop-13.7.1.ova`.
 
 ```bash
-ls -l output-zboxdesktop-13.7/*.ova
+ls -l output-zboxdesktop-13.8/*.ova
 ```
 

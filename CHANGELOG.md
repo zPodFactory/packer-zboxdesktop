@@ -21,6 +21,57 @@ tag, a var file that does not exist yet, and any string from the local `.release
 
 ## [Unreleased]
 
+### Changed
+
+- **Debian 13.8** (`debian-13.8.0-amd64-netinst.iso`), so a fresh deploy starts with the 13.8
+  point release fixes and security updates already in the image.
+
+- **Charm apt repository is preconfigured.** `apt install glow` (or `gum`, `vhs`, `freeze`,
+  `mods`, ...) works out of the box; nothing from it is installed by default.
+
+- **Newer tools replace dated ones**, as in the zBox base image. `lnav` (already here) now
+  stands alone without `ccze` and `colortail`, `delta` replaces `colordiff` and is the git pager
+  for every user (ANSI look: the terminal's own colors, no red/green backgrounds; line numbers in
+  red and green mark what changed, and changed lines keep their syntax highlighting), `xh`
+  replaces `httpie` (same syntax, `http` is an alias for it), `netcat-openbsd` replaces
+  `netcat-traditional` (Unix sockets, proxies), and `btop` is back next to `htop`. `diff` is now
+  GNU diff with `--color=auto`.
+
+- **Shells start faster.** `.zshrc` no longer runs a second, uncached `compinit` on every shell
+  (its cache check used macOS `stat` syntax); oh-my-zsh's own one is enough.
+
+- **catppuccin/tmux 2.3.2** (was 2.1.3).
+
+- **`ssh-forget <host>`** drops a host's saved SSH keys (`ssh-keygen -R`), for lab VMs
+  redeployed on the same IP or name.
+
+- **zBox shell helpers**, so nobody has to remember the paths: `zbox-log` (first-boot log),
+  `zbox-extend-disk` (grow root after enlarging the disk), `zbox-update` (apt full-upgrade, then
+  `mise upgrade` when mise is installed) and `ports` (`ss -tulpn`).
+
+- **`tree` is `eza --tree`** (with icons over SSH and in the xrdp desktop); the `tree` package is
+  gone.
+
+- **`zoxide` and `atuin` come from Debian** (`/usr/bin`) instead of their `curl | sh`
+  installers (`/usr/local/bin`): two fewer remote scripts in the build, same `z` and history
+  search in the shell.
+
+### Fixed
+
+- **The tmux Catppuccin theme loads.** `tmux.conf` loads it from `/usr/share/tmux/plugins`, but
+  the build cloned it into root's `~/.config/tmux`, so the theme never loaded.
+  It is now installed system-wide where `tmux.conf` looks, for every user.
+
+- **No more "Failed to extend partition" when the disk is already full size.** First boot and
+  `zbox-extend-disk` now say there is nothing to extend, show the disk usage, and succeed.
+
+### Removed
+
+- `speedometer` (`btop` shows interface traffic) and `bridge-utils` (`brctl` is deprecated;
+  `ip link` and `bridge` from iproute2 do the same).
+
+- The unused tmux plugin manager (`tpm`).
+
 ## [13.7.1] — 2026-10-10
 
 ### Changed

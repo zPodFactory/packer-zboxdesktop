@@ -1,5 +1,8 @@
 output-*
 
+# Run transcripts and build logs
+runs/
+
 # Local list of strings that must never enter the history (tools/release.py --check)
 .release-denylist
 

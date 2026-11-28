@@ -7,8 +7,11 @@
 
 echo '> Installing zBox Shell...'
 
+# zoxide and atuin from Debian (in /usr/bin; .zshrc finds both through $PATH)
 apt-get install -y \
-  zsh
+  zsh \
+  zoxide \
+  atuin
 
 usermod --shell /bin/zsh root
 
@@ -34,18 +37,9 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 
 
-# tmux tpm/plugins/catppuccin theme
-mkdir -p ~/.config/tmux/plugins/catppuccin
-git clone -b v2.1.3 https://github.com/catppuccin/tmux.git ~/.config/tmux/plugins/catppuccin/tmux
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-
-
-# Add Zoxide (cd replacement)
-curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | zsh -s -- --bin-dir=/usr/local/bin --man-dir=/usr/local/share/man
-
-echo '> Installing atuin globally...'
-# Install atuin binary to /usr/local/bin instead of per-user
-curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | ATUIN_NO_MODIFY_PATH=1 ATUIN_INSTALL_DIR=/usr/local/bin sh -s -- --non-interactive
+# catppuccin tmux theme, system-wide where tmux.conf loads it (shared by every user)
+mkdir -p /usr/share/tmux/plugins/catppuccin
+git clone -b v2.3.2 https://github.com/catppuccin/tmux.git /usr/share/tmux/plugins/catppuccin/tmux
 
 echo '> Done'
 
