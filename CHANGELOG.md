@@ -21,6 +21,8 @@ tag, a var file that does not exist yet, and any string from the local `.release
 
 ## [Unreleased]
 
+## [13.8] — 2026-11-28
+
 ### Changed
 
 - **Debian 13.8** (`debian-13.8.0-amd64-netinst.iso`), so a fresh deploy starts with the 13.8
