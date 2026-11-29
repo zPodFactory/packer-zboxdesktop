@@ -8,3 +8,7 @@ runs/
 
 # Python bytecode from the release tooling
 __pycache__/
+
+# Local OVA test helpers (carry a lab address and a password)
+test-zboxdesktop.sh
+test-zboxdesktop.json
